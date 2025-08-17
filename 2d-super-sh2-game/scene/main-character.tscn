@@ -1,0 +1,83 @@
+[gd_scene load_steps=11 format=3 uid="uid://bqusgabymnudk"]
+
+[ext_resource type="Script" uid="uid://bhdiw5tci7x5" path="res://scene/main_character.gd" id="1_0a0j5"]
+[ext_resource type="Texture2D" uid="uid://y1y0m8j8pum2" path="res://d43uuue-9f28b081-ab8e-44ba-87c6-bbfb157082ee.png" id="2_0a0j5"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_h2yge"]
+size = Vector2(77, 76.5)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ichpi"]
+atlas = ExtResource("2_0a0j5")
+region = Rect2(0, 0, 47, 44)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_thawu"]
+atlas = ExtResource("2_0a0j5")
+region = Rect2(47, 0, 47, 44)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ynsp2"]
+atlas = ExtResource("2_0a0j5")
+region = Rect2(94, 0, 47, 44)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_6qwag"]
+atlas = ExtResource("2_0a0j5")
+region = Rect2(141, 0, 47, 44)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_0a0j5"]
+atlas = ExtResource("2_0a0j5")
+region = Rect2(0, 192, 31, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ypc6a"]
+atlas = ExtResource("2_0a0j5")
+region = Rect2(0, 94, 54, 47)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_ypc6a"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ichpi")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_thawu")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ynsp2")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_6qwag")
+}],
+"loop": true,
+"name": &"default",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_0a0j5")
+}],
+"loop": true,
+"name": &"jumping",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ypc6a")
+}],
+"loop": true,
+"name": &"running",
+"speed": 5.0
+}]
+
+[node name="CharacterBody2D" type="CharacterBody2D"]
+script = ExtResource("1_0a0j5")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(4, -2)
+shape = SubResource("RectangleShape2D_h2yge")
+
+[node name="Sprite2D" type="AnimatedSprite2D" parent="."]
+texture_filter = 1
+position = Vector2(3, 2.38419e-07)
+scale = Vector2(1.90541, 1.59677)
+sprite_frames = SubResource("SpriteFrames_ypc6a")
+animation = &"jumping"
+autoplay = "default"
+frame_progress = 0.608067
